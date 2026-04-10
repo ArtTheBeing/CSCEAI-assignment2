@@ -1,0 +1,35 @@
+% Defining the colors (r,g,b)
+fof(tc, axiom, ! [C] : (color(C) <=> (C=red | C=green | C=blue))).
+
+% The colors differ
+fof(dc, axiom, $distinct(red,green,blue)).
+
+% 7 states differ and exist
+fof(states, axiom, state(wa) & state(nt) & state(sa) & state(q) & state(nsw) & state(v) & state(t)).
+fof(distinct_states, axiom, $distinct(wa,nt,sa,q,nsw,v,t)).
+
+%Every state has one color
+fof(each_state_colored, axiom, ! [S] : (state(S) => ? [C] : (color(C) & hascolor(S,C)))).
+
+%Every state only has one color
+fof(at_most_one_color, axiom, ! [S,C,D] : ((state(S) & hascolor(S,C) & hascolor(S,D)) => C=D)).
+
+%Neighbors must have different colors
+fof(neighbors_differ, axiom, ! [X,Y,C,D] : ((neighbor(X,Y) & hascolor(X,C) & hascolor(Y,D)) => C!=D)).
+
+%Facts of neighbors
+fof(n_wa_nt,  axiom, neighbor(wa,nt)).
+fof(n_wa_sa,  axiom, neighbor(wa,sa)).
+fof(n_nt_sa,  axiom, neighbor(nt,sa)).
+fof(n_nt_q,   axiom, neighbor(nt,q)).
+fof(n_sa_q,   axiom, neighbor(sa,q)).
+fof(n_sa_nsw, axiom, neighbor(sa,nsw)).
+fof(n_sa_v,   axiom, neighbor(sa,v)).
+fof(n_q_nsw,  axiom, neighbor(q,nsw)).
+fof(n_nsw_v,  axiom, neighbor(nsw,v)).
+
+%if x neighbor to y, then y neighbor to x
+fof(symmetric, axiom, ! [X,Y] : (neighbor(X,Y) => neighbor(Y,X))).
+
+%WA and Q both border NT and SA so they need the same color
+fof(query, conjecture, ! [C] : (hascolor(wa,C) => hascolor(q,C))).

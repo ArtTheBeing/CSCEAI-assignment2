@@ -1,0 +1,25 @@
+%If there is a pit, all adjacent rooms have breeze
+fof(pit_causes_breeze, axiom, ! [R,S] : (pit(R) & adj(R,S) => breeze(S))).
+
+%Wumpus causes stench in adjacent rooms
+fof(wumpus_causes_stench, axiom, ! [R,S] : (wumpus(R) & adj(R,S) => stench(S))).
+
+%Safe room logic (no pit no wumpus)
+fof(safe_def, axiom, ! [R] : (~pit(R) & ~wumpus(R) => safe(R))).
+
+%room 22 adjacency facts
+fof(adj_22_12, axiom, adj(r22,r12)).
+fof(adj_22_21, axiom, adj(r22,r21)).
+fof(adj_22_32, axiom, adj(r22,r32)).
+fof(adj_22_23, axiom, adj(r22,r23)).
+
+%observations
+fof(obs_no_breeze_12, axiom, ~breeze(r12)).
+fof(obs_no_stench_21, axiom, ~stench(r21)).
+
+%known safe start
+fof(start_no_pit,    axiom, ~pit(r11)).
+fof(start_no_wumpus, axiom, ~wumpus(r11)).
+
+%the conjecture
+fof(query, conjecture, safe(r22)).
