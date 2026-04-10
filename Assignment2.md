@@ -11,6 +11,8 @@ in unify var, we bound our variables and then we use subst to substitute into th
 
 Once we substitute the bindings, we put it to string and output it.
 
+python3 unify.py "(likes bill ?x)" "(likes ?a (mother bill))"
+
 # Part 2: Mapping Bool Sat
 Set up clauses and model. Then do the Vilain 1989 encoding trick to represent the Boolean truth values. Set up the interval relations and then pairwise the relations. Finish with interval Diagram and prove both are satisfied
 
@@ -18,6 +20,10 @@ Set up clauses and model. Then do the Vilain 1989 encoding trick to represent th
 First I did the australian map coloring. I set up the different definitions, rules, and facts. Then we had to add the conjecture which is what we want to prove
 
 The second one I did was wumpus. I just had to set up the rules (breeze, stench, safe) and then the facts for room 2,2. Then the conjecture
+
+vampire australia_wa_q.tptp
+vampire wumpus_safe22.tptp
+
 
 # Part 4: Situation Calc
 Identify the Fluents and Actions first. Then set up the Initial situation, and the precondition Axioms, then set up the successor-state axioms.
@@ -29,3 +35,6 @@ Start off by making the domain, initial state, and goal. Set up the ordering con
 So because we are working with SAT solver, we need to be able to turn strings to numbers. I decided to map each string to a number to do that. Thats what the v function is.
 
 I then made a bunch of defining functions, which build a name string and get its number. After that I set up whats true and whats not, and what the final state should be. We then went through the actions, the pre conditions, and the effects of each action. Last was frame axioms, which help us make sure that nothing changes unless an action changes it. We also had to include mutual exclusion, so the robot arm could do one thing at a time. Then we ended with the final output
+
+python3 satplan.py > /tmp/blocks.cnf
+minisat /tmp/blocks.cnf /tmp/blocks.out
